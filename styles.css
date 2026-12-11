@@ -1,0 +1,711 @@
+:root {
+    --cream-bg: #FAF3E3;
+    --cream-deep: #F3E6CC;
+    --card-bg: #FFFFFF;
+    --gold-border: #E5D3B3;
+    --gold-accent: #D4A359;
+    --gold-soft: #FBF6EA;
+    --xmas-red: #C82333;
+    --xmas-red-dark: #9E1926;
+    --pine-green: #1B5E3A;
+    --pine-green-dark: #13462B;
+    --text-main: #2E241C;
+    --text-muted: #6B5B4D;
+    --shadow-soft: 0 6px 18px rgba(84, 58, 28, 0.08);
+    --shadow-card: 0 4px 14px rgba(84, 58, 28, 0.07);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--cream-bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 163, 89, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(200, 35, 51, 0.06) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(27, 94, 58, 0.07) 0%, transparent 45%);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 2.6rem 0.95rem 5.5rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Sprite SVG oculto */
+.svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Nieve sutil de fondo con tsParticles */
+#tsparticles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Guirnalda superior de luces navideñas */
+.christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    z-index: 50;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 4px;
+    overflow: hidden;
+}
+
+.christmas-lights::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    height: 22px;
+    border-bottom: 2.5px solid #234932;
+    border-radius: 50%;
+    opacity: 0.85;
+}
+
+.light-bulb {
+    position: relative;
+    width: 12px;
+    height: 18px;
+    margin-top: 10px;
+    border-radius: 50% 50% 55% 55%;
+    flex-shrink: 0;
+    animation: bulb-glow 2.4s ease-in-out infinite;
+}
+
+.light-bulb::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #234932;
+    border-radius: 2px 2px 0 0;
+}
+
+.light-bulb.red {
+    background: #ef4444;
+    color: rgba(239, 68, 68, 0.85);
+    animation-delay: 0s;
+}
+
+.light-bulb.green {
+    background: #22c55e;
+    color: rgba(34, 197, 94, 0.85);
+    animation-delay: 0.6s;
+}
+
+.light-bulb.gold {
+    background: #fbbf24;
+    color: rgba(251, 191, 36, 0.85);
+    animation-delay: 1.2s;
+}
+
+.light-bulb.blue {
+    background: #38bdf8;
+    color: rgba(56, 189, 248, 0.85);
+    animation-delay: 1.8s;
+}
+
+@keyframes bulb-glow {
+    0%, 100% {
+        opacity: 0.55;
+        filter: brightness(0.9);
+        box-shadow: 0 2px 6px currentColor;
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.18);
+        box-shadow: 0 3px 14px currentColor, 0 0 22px currentColor;
+    }
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Hero Card */
+.hero-card {
+    position: relative;
+    text-align: center;
+    padding: 1.85rem 1.1rem 1.45rem;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+    border: 2px solid var(--gold-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1.15rem;
+    overflow: hidden;
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(212, 163, 89, 0.45);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.corner-holly {
+    position: absolute;
+    top: 8px;
+    width: 64px;
+    height: 64px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.corner-holly--left {
+    left: 8px;
+}
+
+.corner-holly--right {
+    right: 8px;
+    transform: scaleX(-1);
+}
+
+.hero-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.hero-mascot {
+    width: 112px;
+    height: 88px;
+    filter: drop-shadow(0 4px 8px rgba(46, 36, 28, 0.14));
+}
+
+.hero-title {
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 8.2vw, 2.85rem);
+    line-height: 1.06;
+    color: var(--xmas-red);
+    letter-spacing: 0.8px;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 6px #FFFFFF;
+    text-shadow:
+        0 4px 0 rgba(158, 25, 38, 0.2),
+        0 8px 16px rgba(46, 36, 28, 0.14);
+    margin-bottom: 0.15rem;
+}
+
+.hero-badge {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    padding: 0.48rem 1rem;
+    background: linear-gradient(135deg, var(--pine-green) 0%, var(--pine-green-dark) 100%);
+    color: #FFFFFF;
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(27, 94, 58, 0.22);
+}
+
+.hero-badge svg {
+    width: 15px;
+    height: 15px;
+    color: #FDE68A;
+    flex-shrink: 0;
+}
+
+/* Banner de WhatsApp Navideño */
+.whatsapp-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: linear-gradient(135deg, var(--pine-green) 0%, var(--pine-green-dark) 100%);
+    color: #FFFFFF;
+    padding: 1.25rem 1.15rem 1.1rem;
+    border-radius: 20px;
+    border: 2px solid var(--gold-accent);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 22px rgba(27, 94, 58, 0.25);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Borde superior con nieve/destellos sutiles */
+.whatsapp-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background-image:
+        radial-gradient(circle at 8px 0px, rgba(255, 255, 255, 0.85) 6px, transparent 6.5px),
+        radial-gradient(circle at 22px 1px, rgba(251, 246, 234, 0.65) 4px, transparent 4.5px);
+    background-size: 28px 10px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+}
+
+.whatsapp-banner:hover,
+.whatsapp-banner:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(27, 94, 58, 0.34);
+    outline: none;
+}
+
+.whatsapp-banner-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.whatsapp-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(229, 211, 179, 0.65);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.whatsapp-icon-circle svg {
+    width: 26px;
+    height: 26px;
+    fill: #FFFFFF;
+}
+
+.whatsapp-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.whatsapp-label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: #FDE68A;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.whatsapp-label svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.whatsapp-number {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.whatsapp-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--pine-green-dark);
+    padding: 0.62rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.whatsapp-action svg {
+    width: 17px;
+    height: 17px;
+    color: var(--xmas-red);
+    flex-shrink: 0;
+}
+
+/* Secciones del Catálogo */
+.category {
+    margin-bottom: 1.6rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 0.95rem;
+    padding: 0.55rem 0.75rem;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid var(--gold-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(84, 58, 28, 0.05);
+}
+
+.section-heading h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--pine-green-dark);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.gourmet .section-heading h2 {
+    color: var(--xmas-red-dark);
+}
+
+.heading-ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.heading-ornament .lucide-flake {
+    width: 17px;
+    height: 17px;
+    color: var(--gold-accent);
+}
+
+.heading-ornament .holly-inline {
+    width: 24px;
+    height: 24px;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+/* Tarjeta individual de sabor */
+.item-card {
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.95rem;
+    background: var(--card-bg);
+    border: 1.5px solid var(--gold-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    align-items: flex-start;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(84, 58, 28, 0.11);
+}
+
+.item-card img {
+    width: 74px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid var(--cream-deep);
+    background: var(--cream-bg);
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.flavor-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.25;
+}
+
+/* Cápsula de precio con lazo rojo SVG */
+.price {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--xmas-red) 0%, var(--xmas-red-dark) 100%);
+    color: #FFFFFF;
+    padding: 0.26rem 0.78rem;
+    border-radius: 999px;
+    border: 1.5px solid #FDE68A;
+    font-size: 0.94rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(200, 35, 51, 0.25);
+    margin-top: 3px;
+    margin-right: 4px;
+}
+
+.price-bow {
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    width: 24px;
+    height: 20px;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+
+/* Desplegable de ingredientes */
+details {
+    margin-top: 0.5rem;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--pine-green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.28rem 0.68rem;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 999px;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+summary:hover {
+    background: #F6ECD7;
+    border-color: var(--gold-accent);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary svg {
+    width: 15px;
+    height: 15px;
+    color: var(--xmas-red);
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+
+details[open] summary svg {
+    transform: rotate(45deg);
+}
+
+.desc {
+    margin-top: 0.55rem;
+    padding: 0.68rem 0.85rem;
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold-accent);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Banner de cierre y Footer */
+.closing-banner {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF9EC 100%);
+    border: 2px solid var(--gold-accent);
+    border-radius: 20px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    margin-top: 1.5rem;
+}
+
+.closing-message {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--xmas-red-dark);
+    line-height: 1.35;
+}
+
+.closing-message svg {
+    width: 20px;
+    height: 20px;
+    color: var(--pine-green);
+    flex-shrink: 0;
+}
+
+.closing-meta {
+    margin-top: 0.65rem;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.closing-meta a {
+    color: var(--pine-green);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.closing-meta a:hover {
+    text-decoration: underline;
+}
+
+/* Botón flotante de WhatsApp con gorro navideño */
+.whatsapp-float {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 999px;
+    padding: 11px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.42);
+    text-decoration: none;
+    z-index: 60;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.52);
+}
+
+.whatsapp-float-icon {
+    width: 24px;
+    height: 24px;
+    fill: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.float-santa-hat {
+    position: absolute;
+    top: -17px;
+    right: -7px;
+    width: 30px;
+    height: 26px;
+    pointer-events: none;
+    transform: rotate(14deg);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.24));
+}
+
+@media (max-width: 480px) {
+    .whatsapp-float {
+        padding: 13px;
+        border-radius: 50%;
+    }
+
+    .whatsapp-float .float-text {
+        display: none;
+    }
+
+    .float-santa-hat {
+        top: -16px;
+        right: -5px;
+    }
+}
+
+/* Desktop / pantallas más amplias (mobile-first) */
+@media (min-width: 560px) {
+    body {
+        padding: 3rem 1.25rem 5.5rem;
+    }
+
+    .hero-card {
+        padding: 2.1rem 2rem 1.65rem;
+    }
+
+    .whatsapp-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 1.35rem;
+    }
+
+    .whatsapp-action {
+        width: auto;
+        white-space: nowrap;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .item-card {
+        padding: 1rem 1.15rem;
+        gap: 1rem;
+    }
+
+    .item-card img {
+        width: 84px;
+        height: 84px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .light-bulb {
+        animation: none;
+        opacity: 0.9;
+    }
+
+    .item-card,
+    .whatsapp-banner,
+    .whatsapp-float,
+    summary svg {
+        transition: none;
+    }
+}

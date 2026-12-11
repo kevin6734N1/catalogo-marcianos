@@ -3,476 +3,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcianos Brenda - Catálogo de Sabores</title>
-    <style>
-        :root {
-            --rosa: #ff6b9d;
-            --amarillo: #ffd93d;
-            --verde: #6bcf7f;
-            --morado: #a78bfa;
-            --azul: #60a5fa;
-            --naranja: #fb923c;
-            --fondo: #fff7ed;
-            --texto: #1f2937;
-            --whatsapp: #25D366;
-            --whatsapp-dark: #128C7E;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-            color: var(--texto);
-            line-height: 1.5;
-            padding: 1rem;
-            min-height: 100vh;
-        }
-        .container { max-width: 680px; margin: 0 auto; }
-        header {
-            text-align: center;
-            padding: 1.5rem 1rem;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            margin-bottom: 1.2rem;
-        }
-        h1 {
-            font-size: 2.2rem;
-            background: linear-gradient(90deg, var(--rosa), var(--amarillo), var(--verde), var(--morado));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        .subtitle { color: #6b7280; font-size: 1rem; margin-top: 0.3rem; }
-
-        /* Tarjeta de WhatsApp */
-        .whatsapp-card {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            color: white;
-            padding: 1rem 1.2rem;
-            border-radius: 18px;
-            text-decoration: none;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .whatsapp-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-        }
-        .whatsapp-icon-circle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            background: rgba(255, 255, 255, 0.22);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .whatsapp-icon-circle svg {
-            width: 28px;
-            height: 28px;
-            fill: white;
-        }
-        .whatsapp-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .whatsapp-label {
-            font-size: 0.85rem;
-            font-weight: 500;
-            opacity: 0.95;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .whatsapp-number {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-        .whatsapp-action {
-            background: white;
-            color: #075E54;
-            padding: 0.45rem 1rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
-
-        .category {
-            background: white;
-            border-radius: 16px;
-            padding: 1.2rem;
-            margin-bottom: 1.2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-        .category h2 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid;
-        }
-        .clasicos h2 { border-color: var(--azul); color: #1e40af; }
-        .gourmet h2 { border-color: var(--morado); color: #6d28d9; }
-        .item {
-            display: flex;
-            gap: 1rem;
-            padding: 0.9rem 0;
-            border-bottom: 1px solid #f3f4f6;
-            align-items: flex-start;
-        }
-        .item:last-child { border-bottom: none; }
-        .item img {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 12px;
-            background: #f3f4f6;
-            flex-shrink: 0;
-        }
-        .info { flex: 1; }
-        .name-price {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-weight: 600;
-            font-size: 1.05rem;
-        }
-        .price {
-            background: #fef3c7;
-            color: #92400e;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-        details { margin-top: 0.4rem; }
-        summary {
-            cursor: pointer;
-            color: #4b5563;
-            font-size: 0.9rem;
-            font-weight: 500;
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-        summary::-webkit-details-marker { display: none; }
-        summary::before { content: "▸ "; font-size: 0.8rem; }
-        details[open] summary::before { content: "▾ "; }
-        .desc {
-            margin-top: 0.5rem;
-            padding: 0.7rem;
-            background: #f9fafb;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            color: #374151;
-        }
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            margin-bottom: 3rem;
-            color: #6b7280;
-            font-size: 0.85rem;
-        }
-        footer a {
-            color: #059669;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Botón flotante de WhatsApp */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #25D366;
-            color: white;
-            border-radius: 50px;
-            padding: 10px 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.4);
-            text-decoration: none;
-            z-index: 9999;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.05);
-            background: #20ba59;
-            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
-        }
-        .whatsapp-float svg {
-            width: 24px;
-            height: 24px;
-            fill: white;
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 480px) {
-            h1 { font-size: 1.8rem; }
-            .item img { width: 70px; height: 70px; }
-            .whatsapp-card { flex-wrap: wrap; text-align: left; }
-            .whatsapp-action { width: 100%; text-align: center; margin-top: 0.4rem; }
-            .whatsapp-float .float-text { display: none; }
-            .whatsapp-float { padding: 14px; border-radius: 50%; }
-        }
-    </style>
+    <title>Marcianos Brenda - Edición Navideña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Sprite de SVGs inline reutilizables (lazos y muérdago) -->
+    <svg class="svg-sprite" aria-hidden="true">
+        <defs>
+            <symbol id="svg-red-bow" viewBox="0 0 36 30">
+                <path d="M17 15 C10 5, 2 6, 4 14 C6 20, 14 18, 17 15 Z" fill="#C82333" stroke="#7F1D1D" stroke-width="1.2"/>
+                <path d="M19 15 C26 5, 34 6, 32 14 C30 20, 22 18, 19 15 Z" fill="#E11D48" stroke="#7F1D1D" stroke-width="1.2"/>
+                <path d="M16 17 L10 27 L14 25 L17 18 Z" fill="#9E1926"/>
+                <path d="M20 17 L26 27 L22 25 L19 18 Z" fill="#C82333"/>
+                <circle cx="18" cy="15" r="3.6" fill="#FDE68A" stroke="#9E1926" stroke-width="1.2"/>
+            </symbol>
+            <symbol id="svg-holly-small" viewBox="0 0 32 32">
+                <path d="M16 17 C11 10, 4 11, 5 18 C8 19, 12 20, 16 17 Z" fill="#1B5E3A" stroke="#13462B" stroke-width="1"/>
+                <path d="M16 17 C21 10, 28 11, 27 18 C24 19, 20 20, 16 17 Z" fill="#237A4B" stroke="#13462B" stroke-width="1"/>
+                <circle cx="16" cy="18" r="2.7" fill="#C82333"/>
+                <circle cx="13.3" cy="21" r="2.4" fill="#E11D48"/>
+                <circle cx="18.7" cy="21" r="2.4" fill="#C82333"/>
+                <circle cx="15.3" cy="17.2" r="0.8" fill="#FFFFFF" opacity="0.8"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Capa de nieve sutil en el fondo -->
+    <div id="tsparticles" aria-hidden="true"></div>
+
+    <!-- Guirnalda superior de focos navideños (HTML/CSS puro) -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+    </div>
+
     <div class="container">
-        <header>
-            <h1>MARCIANOS BRENDA</h1>
-            <p class="subtitle">Ricos y Deliciosos · Pura Fruta</p>
+        <!-- TARJETA DE ENCABEZADO (HERO) -->
+        <header class="hero-card">
+            <!-- Esquina superior izquierda: rama de pino y muérdago SVG -->
+            <svg class="corner-holly corner-holly--left" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M4 10 Q28 16 54 6" fill="none" stroke="#13462B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M10 8 Q14 28 6 52" fill="none" stroke="#13462B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M14 14 C24 6, 36 8, 38 18 C28 22, 20 20, 14 14 Z" fill="#1B5E3A" stroke="#13462B" stroke-width="1.2"/>
+                <path d="M12 18 C22 26, 20 40, 10 44 C6 34, 8 24, 12 18 Z" fill="#237A4B" stroke="#13462B" stroke-width="1.2"/>
+                <path d="M26 11 C36 2, 48 5, 50 13 C42 17, 32 16, 26 11 Z" fill="#237A4B" stroke="#13462B" stroke-width="1.2"/>
+                <circle cx="15" cy="17" r="4" fill="#C82333"/>
+                <circle cx="21" cy="21" r="3.6" fill="#E11D48"/>
+                <circle cx="14" cy="24" r="3.4" fill="#C82333"/>
+                <circle cx="14" cy="16" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+                <circle cx="20" cy="20" r="1" fill="#FFFFFF" opacity="0.85"/>
+            </svg>
+
+            <!-- Esquina superior derecha: rama de pino y muérdago SVG espejada -->
+            <svg class="corner-holly corner-holly--right" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M4 10 Q28 16 54 6" fill="none" stroke="#13462B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M10 8 Q14 28 6 52" fill="none" stroke="#13462B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M14 14 C24 6, 36 8, 38 18 C28 22, 20 20, 14 14 Z" fill="#1B5E3A" stroke="#13462B" stroke-width="1.2"/>
+                <path d="M12 18 C22 26, 20 40, 10 44 C6 34, 8 24, 12 18 Z" fill="#237A4B" stroke="#13462B" stroke-width="1.2"/>
+                <path d="M26 11 C36 2, 48 5, 50 13 C42 17, 32 16, 26 11 Z" fill="#237A4B" stroke="#13462B" stroke-width="1.2"/>
+                <circle cx="15" cy="17" r="4" fill="#C82333"/>
+                <circle cx="21" cy="21" r="3.6" fill="#E11D48"/>
+                <circle cx="14" cy="24" r="3.4" fill="#C82333"/>
+                <circle cx="14" cy="16" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+                <circle cx="20" cy="20" r="1" fill="#FFFFFF" opacity="0.85"/>
+            </svg>
+
+            <div class="hero-brand">
+                <!-- Ilustración vectorial SVG de marciano sonriente con 2 antenas, gorro navideño y marciano de fresa al costado -->
+                <svg class="hero-mascot" viewBox="0 0 138 110" role="img" aria-label="Marciano navideño sonriente con un marciano de fresa">
+                    <!-- Dos antenas visibles -->
+                    <line x1="33" y1="38" x2="22" y2="21" stroke="#1B5E3A" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="18" r="4.5" fill="#D4A359" stroke="#1B5E3A" stroke-width="2"/>
+                    <line x1="69" y1="38" x2="80" y2="21" stroke="#1B5E3A" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="82" cy="18" r="4.5" fill="#D4A359" stroke="#1B5E3A" stroke-width="2"/>
+
+                    <!-- Cabeza del marciano -->
+                    <ellipse cx="51" cy="66" rx="30" ry="26" fill="#52C472" stroke="#1B5E3A" stroke-width="3"/>
+                    <ellipse cx="33" cy="71" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.75"/>
+                    <ellipse cx="69" cy="71" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.75"/>
+                    <circle cx="39" cy="61" r="4.8" fill="#1F2937"/>
+                    <circle cx="63" cy="61" r="4.8" fill="#1F2937"/>
+                    <circle cx="40.5" cy="59.2" r="1.7" fill="#FFFFFF"/>
+                    <circle cx="64.5" cy="59.2" r="1.7" fill="#FFFFFF"/>
+                    <path d="M40 73 Q51 82 62 73" fill="none" stroke="#13462B" stroke-width="3.2" stroke-linecap="round"/>
+
+                    <!-- Gorro navideño centrado entre las dos antenas -->
+                    <path d="M28 45 C33 24, 58 17, 74 28 C69 32, 68 38, 70 45 Z" fill="#C82333" stroke="#7F1D1D" stroke-width="2.2" stroke-linejoin="round"/>
+                    <rect x="24" y="41" width="52" height="9.5" rx="4.75" fill="#FFFFFF" stroke="#E5D3B3" stroke-width="2"/>
+                    <circle cx="76" cy="29" r="6" fill="#FFFFFF" stroke="#E5D3B3" stroke-width="2"/>
+
+                    <!-- Marciano de fresa (palito rosado en bolsita) al costado derecho -->
+                    <g transform="translate(106, 62) rotate(16)">
+                        <!-- Punta superior anudada de la bolsita -->
+                        <path d="M-4 -30 L4 -30 L2 -23 L-2 -23 Z" fill="#FFFDF8" stroke="#E5D3B3" stroke-width="1.5" stroke-linejoin="round"/>
+                        <rect x="-5" y="-24" width="10" height="3.5" rx="1.7" fill="#C82333"/>
+                        <!-- Cuerpo rosado del marciano de fresa -->
+                        <rect x="-10" y="-20" width="20" height="52" rx="10" fill="#FB7185" stroke="#BE123C" stroke-width="2.2"/>
+                        <!-- Brillo artesanal -->
+                        <line x1="-4.5" y1="-12" x2="-4.5" y2="22" stroke="#FFE4E6" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+                        <!-- Semillitas sutiles de fresa -->
+                        <circle cx="3" cy="-8" r="1.1" fill="#FFF1F2" opacity="0.9"/>
+                        <circle cx="4" cy="4" r="1.1" fill="#FFF1F2" opacity="0.9"/>
+                        <circle cx="2" cy="16" r="1.1" fill="#FFF1F2" opacity="0.9"/>
+                    </g>
+                </svg>
+
+                <h1 class="hero-title">MARCIANOS BRENDA</h1>
+            </div>
+
+            <div class="hero-badge">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Ricos y Deliciosos · Pura Fruta · ¡Edición Navideña!</span>
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+            </div>
         </header>
 
-        <!-- SECCIÓN DE CONTACTO / WHATSAPP DE MAMÁ -->
-        <a href="https://wa.me/51949245436?text=Hola%2C%20quisiera%20hacer%20un%20pedido%20de%20Marcianos%20Brenda" target="_blank" rel="noopener noreferrer" class="whatsapp-card" title="Enviar WhatsApp">
-            <div class="whatsapp-icon-circle">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12.031 2C6.511 2 2.025 6.486 2.025 12.006c0 1.907.54 3.731 1.564 5.317L2 22l4.825-1.547a9.96 9.96 0 0 0 5.206 1.472h.004c5.52 0 10.005-4.486 10.005-10.006 0-2.674-1.042-5.188-2.932-7.078A9.945 9.945 0 0 0 12.031 2zm0 18.283c-1.637 0-3.238-.439-4.636-1.27l-.332-.198-3.447 1.104 1.127-3.34-.216-.346a8.232 8.232 0 0 1-1.272-4.377c0-4.57 3.719-8.289 8.291-8.289 2.215 0 4.297.863 5.864 2.43 1.566 1.567 2.428 3.65 2.428 5.865 0 4.571-3.719 8.281-8.285 8.281zm4.544-6.208c-.249-.125-1.472-.727-1.7-.81-.228-.083-.394-.125-.56.125-.166.249-.644.81-.789.976-.145.166-.29.187-.539.062-.249-.125-1.05-.387-2.001-1.235-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.384.109-.508.112-.112.249-.29.373-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.56-1.349-.768-1.847-.202-.486-.407-.42-.56-.428l-.477-.008c-.166 0-.436.062-.664.311-.228.249-.871.851-.871 2.075s.892 2.407 1.016 2.573c.125.166 1.755 2.68 4.251 3.758.594.257 1.058.41 1.42.525.597.19 1.14.163 1.569.099.479-.071 1.472-.602 1.68-1.183.207-.581.207-1.079.145-1.183-.062-.104-.228-.166-.477-.291z"/>
-                </svg>
+        <!-- BANNER DE WHATSAPP NAVIDEÑO -->
+        <a href="https://wa.me/51949245436?text=Hola%2C%20quisiera%20hacer%20un%20pedido%20de%20Marcianos%20Brenda" target="_blank" rel="noopener noreferrer" class="whatsapp-banner" title="Enviar WhatsApp">
+            <div class="whatsapp-banner-row">
+                <div class="whatsapp-icon-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12.031 2C6.511 2 2.025 6.486 2.025 12.006c0 1.907.54 3.731 1.564 5.317L2 22l4.825-1.547a9.96 9.96 0 0 0 5.206 1.472h.004c5.52 0 10.005-4.486 10.005-10.006 0-2.674-1.042-5.188-2.932-7.078A9.945 9.945 0 0 0 12.031 2zm0 18.283c-1.637 0-3.238-.439-4.636-1.27l-.332-.198-3.447 1.104 1.127-3.34-.216-.346a8.232 8.232 0 0 1-1.272-4.377c0-4.57 3.719-8.289 8.291-8.289 2.215 0 4.297.863 5.864 2.43 1.566 1.567 2.428 3.65 2.428 5.865 0 4.571-3.719 8.281-8.285 8.281zm4.544-6.208c-.249-.125-1.472-.727-1.7-.81-.228-.083-.394-.125-.56.125-.166.249-.644.81-.789.976-.145.166-.29.187-.539.062-.249-.125-1.05-.387-2.001-1.235-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.384.109-.508.112-.112.249-.29.373-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.56-1.349-.768-1.847-.202-.486-.407-.42-.56-.428l-.477-.008c-.166 0-.436.062-.664.311-.228.249-.871.851-.871 2.075s.892 2.407 1.016 2.573c.125.166 1.755 2.68 4.251 3.758.594.257 1.058.41 1.42.525.597.19 1.14.163 1.569.099.479-.071 1.472-.602 1.68-1.183.207-.581.207-1.079.145-1.183-.062-.104-.228-.166-.477-.291z"/>
+                    </svg>
+                </div>
+                <div class="whatsapp-info">
+                    <span class="whatsapp-label">
+                        <i data-lucide="sparkles" aria-hidden="true"></i>
+                        <span>¡HAZ TUS PEDIDOS NAVIDEÑOS!</span>
+                    </span>
+                    <span class="whatsapp-number">WhatsApp +51 949 245 436</span>
+                </div>
             </div>
-            <div class="whatsapp-info">
-                <span class="whatsapp-label">Haz tus pedidos a Marcianos Brenda</span>
-                <span class="whatsapp-number">+51 949 245 436</span>
-            </div>
-            <span class="whatsapp-action">Pedir por WhatsApp &rarr;</span>
+            <span class="whatsapp-action">
+                <i data-lucide="gift" aria-hidden="true"></i>
+                <span>Pedir por WhatsApp &rarr;</span>
+            </span>
         </a>
 
         <!-- CLÁSICOS -->
         <section class="category clasicos">
-            <h2>Clásicos</h2>
-
-            <div class="item">
-                <img src="imagenes/fresa-con-leche.png" alt="Fresa con leche" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Fresa con leche</span>
-                        <span class="price">S/ 2.00</span>
-                    </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Preparado con fresa natural y leche. Sabor suave y refrescante.</div>
-                    </details>
-                </div>
+            <div class="section-heading">
+                <span class="heading-ornament" aria-hidden="true">
+                    <i data-lucide="snowflake" class="lucide-flake"></i>
+                    <svg class="holly-inline"><use href="#svg-holly-small"/></svg>
+                </span>
+                <h2>Nuestros Sabores Clásicos</h2>
+                <span class="heading-ornament" aria-hidden="true">
+                    <svg class="holly-inline"><use href="#svg-holly-small"/></svg>
+                    <i data-lucide="snowflake" class="lucide-flake"></i>
+                </span>
             </div>
 
-            <div class="item">
-                <img src="imagenes/maracuya.jpg" alt="Maracuyá" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Maracuyá</span>
-                        <span class="price">S/ 2.00</span>
+            <div class="items-list">
+                <article class="item-card">
+                    <img src="imagenes/fresa-con-leche.png" alt="Fresa con leche" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Fresa con leche</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Preparado con fresa natural y leche. Sabor suave y refrescante.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Elaborado con pulpa de maracuyá natural. Ácido y refrescante.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/chocolate-con-leche.jpg" alt="Chocolate con leche" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Chocolate con leche</span>
-                        <span class="price">S/ 2.00</span>
+                <article class="item-card">
+                    <img src="imagenes/maracuya.jpg" alt="Maracuyá" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Maracuyá</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Elaborado con pulpa de maracuyá natural. Ácido y refrescante.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Chocolate y leche. Cremoso y clásico.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/coco-con-leche.png" alt="Coco con leche" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Coco con leche</span>
-                        <span class="price">S/ 2.00</span>
+                <article class="item-card">
+                    <img src="imagenes/chocolate-con-leche.jpg" alt="Chocolate con leche" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Chocolate con leche</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Chocolate y leche. Cremoso y clásico.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Coco natural con leche. Sabor tropical suave.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/lucuma-con-leche.jpg" alt="Lúcuma con leche" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Lúcuma con leche</span>
-                        <span class="price">S/ 2.00</span>
+                <article class="item-card">
+                    <img src="imagenes/coco-con-leche.png" alt="Coco con leche" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Coco con leche</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Coco natural con leche. Sabor tropical suave.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Lúcuma natural y leche. Dulce y cremoso.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/menta.png" alt="Menta" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Menta</span>
-                        <span class="price">S/ 2.00</span>
+                <article class="item-card">
+                    <img src="imagenes/lucuma-con-leche.jpg" alt="Lúcuma con leche" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Lúcuma con leche</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Lúcuma natural y leche. Dulce y cremoso.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Menta natural. Muy refrescante y ligero.</div>
-                    </details>
-                </div>
+                </article>
+
+                <article class="item-card">
+                    <img src="imagenes/menta.png" alt="Menta" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Menta</span>
+                            <span class="price">S/ 2.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Menta natural. Muy refrescante y ligero.</div>
+                        </details>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- GOURMET -->
         <section class="category gourmet">
-            <h2>Gourmet</h2>
-
-            <div class="item">
-                <img src="imagenes/bombon.png" alt="Bombón" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Bombón</span>
-                        <span class="price">S/ 3.00</span>
-                    </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Versión gourmet tipo bombón. Cremoso y rico en chocolate.</div>
-                    </details>
-                </div>
+            <div class="section-heading">
+                <span class="heading-ornament" aria-hidden="true">
+                    <i data-lucide="snowflake" class="lucide-flake"></i>
+                    <svg class="holly-inline"><use href="#svg-holly-small"/></svg>
+                </span>
+                <h2>Nuestros Sabores Gourmet</h2>
+                <span class="heading-ornament" aria-hidden="true">
+                    <svg class="holly-inline"><use href="#svg-holly-small"/></svg>
+                    <i data-lucide="snowflake" class="lucide-flake"></i>
+                </span>
             </div>
 
-            <div class="item">
-                <img src="imagenes/sublime.png" alt="Sublime" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Sublime</span>
-                        <span class="price">S/ 3.00</span>
+            <div class="items-list">
+                <article class="item-card">
+                    <img src="imagenes/bombon.png" alt="Bombón" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Bombón</span>
+                            <span class="price">S/ 3.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Versión gourmet tipo bombón. Cremoso y rico en chocolate.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Inspirado en Sublime. Chocolate y maní o combinación especial.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/chocofresa.png" alt="Chocofresa" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Chocofresa</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/sublime.png" alt="Sublime" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Sublime</span>
+                            <span class="price">S/ 3.00<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Inspirado en Sublime. Chocolate y maní o combinación especial.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Combinación de chocolate y fresa natural.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/chocomaracuya.png" alt="Chocomaracuyá" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Chocomaracuyá</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/chocofresa.png" alt="Chocofresa" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Chocofresa</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Combinación de chocolate y fresa natural.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Chocolate con maracuyá. Equilibrio entre dulce y ácido.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/doble-chocolate.png" alt="Doble chocolate" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Doble chocolate</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/chocomaracuya.png" alt="Chocomaracuyá" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Chocomaracuyá</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Chocolate con maracuyá. Equilibrio entre dulce y ácido.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Doble dosis de chocolate. Intenso y cremoso.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/chocolucuma.png" alt="Chocolúcuma" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Chocolúcuma</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/doble-chocolate.png" alt="Doble chocolate" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Doble chocolate</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Doble dosis de chocolate. Intenso y cremoso.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Chocolate y lúcuma. Combinación peruana clásica.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/oreo.jpg" alt="Oreo" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Oreo</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/chocolucuma.png" alt="Chocolúcuma" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Chocolúcuma</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Chocolate y lúcuma. Combinación peruana clásica.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Con trozos o sabor a galleta Oreo. Cremoso y con textura.</div>
-                    </details>
-                </div>
-            </div>
+                </article>
 
-            <div class="item">
-                <img src="imagenes/mentachip.webp" alt="Mentachip" onerror="this.style.display='none'">
-                <div class="info">
-                    <div class="name-price">
-                        <span>Mentachip</span>
-                        <span class="price">S/ 2.50</span>
+                <article class="item-card">
+                    <img src="imagenes/oreo.jpg" alt="Oreo" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Oreo</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Con trozos o sabor a galleta Oreo. Cremoso y con textura.</div>
+                        </details>
                     </div>
-                    <details>
-                        <summary>Ver ingredientes</summary>
-                        <div class="desc">Menta con chips de chocolate. Refrescante y crujiente.</div>
-                    </details>
-                </div>
+                </article>
+
+                <article class="item-card">
+                    <img src="imagenes/mentachip.webp" alt="Mentachip" onerror="this.style.display='none'">
+                    <div class="info">
+                        <div class="name-price">
+                            <span class="flavor-name">Mentachip</span>
+                            <span class="price">S/ 2.50<svg class="price-bow" aria-hidden="true"><use href="#svg-red-bow"/></svg></span>
+                        </div>
+                        <details>
+                            <summary><i data-lucide="snowflake" aria-hidden="true"></i><span>Ver ingredientes</span></summary>
+                            <div class="desc">Menta con chips de chocolate. Refrescante y crujiente.</div>
+                        </details>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <footer>
-            <p>Escanea el QR en la puerta · Sabores disponibles hoy</p>
-            <p style="margin-top:0.4rem;">Pedidos al WhatsApp de Marcianos Brenda: <a href="https://wa.me/51949245436" target="_blank" rel="noopener noreferrer">+51 949 245 436</a></p>
-            <p style="margin-top:0.5rem; font-size:0.75rem;">Actualice este archivo cuando cambien los sabores o disponibilidad.</p>
+        <!-- BANNER INFERIOR Y FOOTER -->
+        <footer class="closing-banner">
+            <p class="closing-message">
+                <i data-lucide="gift" aria-hidden="true"></i>
+                <span>¡Haz tus pedidos para tus reuniones y chocolatadas navideñas!</span>
+            </p>
+            <p class="closing-meta">
+                Escanea el QR en la puerta · Sabores disponibles hoy · WhatsApp:
+                <a href="https://wa.me/51949245436" target="_blank" rel="noopener noreferrer">+51 949 245 436</a>
+            </p>
         </footer>
     </div>
 
-    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <!-- BOTÓN FLOTANTE WHATSAPP CON GORRO NAVIDEÑO -->
     <a href="https://wa.me/51949245436?text=Hola%2C%20quisiera%20hacer%20un%20pedido%20de%20Marcianos%20Brenda" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Pedir por WhatsApp">
-        <svg viewBox="0 0 24 24">
+        <svg class="float-santa-hat" viewBox="0 0 40 34" aria-hidden="true">
+            <path d="M6 23 C9 7, 25 3, 35 12 C30 15, 29 19, 30 23 Z" fill="#C82333" stroke="#7F1D1D" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="4" y="21" width="28" height="6" rx="3" fill="#FFFFFF" stroke="#E5D3B3" stroke-width="1.2"/>
+            <circle cx="35.5" cy="13" r="4" fill="#FFFFFF" stroke="#E5D3B3" stroke-width="1.2"/>
+        </svg>
+        <svg class="whatsapp-float-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.031 2C6.511 2 2.025 6.486 2.025 12.006c0 1.907.54 3.731 1.564 5.317L2 22l4.825-1.547a9.96 9.96 0 0 0 5.206 1.472h.004c5.52 0 10.005-4.486 10.005-10.006 0-2.674-1.042-5.188-2.932-7.078A9.945 9.945 0 0 0 12.031 2zm0 18.283c-1.637 0-3.238-.439-4.636-1.27l-.332-.198-3.447 1.104 1.127-3.34-.216-.346a8.232 8.232 0 0 1-1.272-4.377c0-4.57 3.719-8.289 8.291-8.289 2.215 0 4.297.863 5.864 2.43 1.566 1.567 2.428 3.65 2.428 5.865 0 4.571-3.719 8.281-8.285 8.281zm4.544-6.208c-.249-.125-1.472-.727-1.7-.81-.228-.083-.394-.125-.56.125-.166.249-.644.81-.789.976-.145.166-.29.187-.539.062-.249-.125-1.05-.387-2.001-1.235-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.384.109-.508.112-.112.249-.29.373-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.56-1.349-.768-1.847-.202-.486-.407-.42-.56-.428l-.477-.008c-.166 0-.436.062-.664.311-.228.249-.871.851-.871 2.075s.892 2.407 1.016 2.573c.125.166 1.755 2.68 4.251 3.758.594.257 1.058.41 1.42.525.597.19 1.14.163 1.569.099.479-.071 1.472-.602 1.68-1.183.207-.581.207-1.079.145-1.183-.062-.104-.228-.166-.477-.291z"/>
         </svg>
         <span class="float-text">+51 949 245 436</span>
     </a>
+
+    <!-- Lucide Icons (unpkg) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- tsParticles Snow Preset (jsDelivr) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4/tsparticles.preset.snow.bundle.min.js"></script>
+    <script>
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+        }
+
+        (async () => {
+            const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefersReducedMotion || typeof loadSnowPreset !== "function" || typeof tsParticles === "undefined") {
+                return;
+            }
+
+            await loadSnowPreset(tsParticles);
+            await tsParticles.load({
+                id: "tsparticles",
+                options: {
+                    preset: "snow",
+                    fullScreen: {
+                        enable: false
+                    },
+                    background: {
+                        color: {
+                            value: "transparent"
+                        },
+                        opacity: 0
+                    },
+                    fpsLimit: 45,
+                    particles: {
+                        number: {
+                            value: 26,
+                            density: {
+                                enable: true
+                            }
+                        },
+                        color: {
+                            value: ["#FFFFFF", "#E5D3B3"]
+                        },
+                        opacity: {
+                            value: { min: 0.35, max: 0.75 }
+                        },
+                        size: {
+                            value: { min: 2, max: 5 }
+                        },
+                        move: {
+                            speed: { min: 0.45, max: 1.25 }
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
