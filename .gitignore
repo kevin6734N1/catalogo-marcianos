@@ -3,3 +3,6 @@
 .vscode/
 .idea/
 Thumbs.db
+output/
+.freebuff/
+AGENTS.md
