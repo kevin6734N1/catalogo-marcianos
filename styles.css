@@ -462,11 +462,46 @@ body {
     gap: 0.6rem;
 }
 
+.flavor-heading {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32rem 0.45rem;
+    min-width: 0;
+}
+
 .flavor-name {
     font-weight: 800;
     font-size: 1.05rem;
     color: var(--text-main);
     line-height: 1.25;
+}
+
+.flavor-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.flavor-badge--new {
+    background: linear-gradient(135deg, var(--pine-green) 0%, var(--pine-green-dark) 100%);
+    color: #FFFFFF;
+    border: 1px solid var(--gold-accent);
+    box-shadow: 0 2px 6px rgba(27, 94, 58, 0.22);
+}
+
+.flavor-badge--return {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    color: #78350F;
+    border: 1px solid var(--gold-accent);
+    box-shadow: 0 2px 6px rgba(212, 163, 89, 0.24);
 }
 
 /* Cápsula de precio con lazo rojo SVG */

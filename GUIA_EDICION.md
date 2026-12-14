@@ -38,6 +38,20 @@ Guía rápida para agregar nuevos sabores o adaptar la página a futuras campañ
 
 > **Tip:** Si ya no es Navidad, puedes quitar `<svg class="price-bow" ...><use href="#svg-red-bow"/></svg>` del bloque `.price` o cambiar el `#svg-red-bow` en el sprite superior por otro adorno.
 
+### Etiquetas opcionales (`Nuevo` / `Regresa`)
+
+Para destacar un sabor nuevo o que vuelve al catálogo, envuelve el nombre en `.flavor-heading`:
+
+```html
+<span class="flavor-heading">
+    <span class="flavor-name">Chicle Bubbaloo</span>
+    <span class="flavor-badge flavor-badge--new">Nuevo</span>
+</span>
+```
+
+- Usa `flavor-badge--new` para **Nuevo** o `flavor-badge--return` para **Regresa**.
+- Cuando ya no necesite etiqueta, deja solo `<span class="flavor-name">...</span>`.
+
 Para **eliminar o pausar un sabor temporalmente**, borra su `<article class="item-card">...</article>` (o envuélvelo en `<!-- ... -->`) y elimina su archivo en `imagenes/` si ya no se usará.
 
 ---
